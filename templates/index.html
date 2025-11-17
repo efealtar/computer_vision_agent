@@ -1,0 +1,63 @@
+{% extends "base.html" %} {% block content %}
+
+<section class="card">
+  <h2>Add a task</h2>
+  <form method="post" action="/add" class="stack">
+    <label>
+      Title
+      <input name="title" required minlength="1" placeholder="buy milk" />
+    </label>
+    <label>
+      Note (optional)
+      <textarea
+        name="note"
+        rows="2"
+        placeholder="from the corner store"
+      ></textarea>
+    </label>
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Tasks ({{ todos|length }})</h2>
+
+  {% if todos %}
+  <ul class="todos">
+    {% for t in todos %}
+    <li class="todo {{ 'done' if t.done }}">
+      <div class="todo-main">
+        <form method="post" action="/toggle/{{ t.id }}">
+          <button title="toggle done" class="icon" aria-label="toggle">
+            ✓
+          </button>
+        </form>
+        <div class="todo-text">
+          <div class="title">{{ t.title }}</div>
+          {% if t.note %}
+          <div class="note">{{ t.note }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <details>
+        <summary>Edit</summary>
+        <form method="post" action="/edit/{{ t.id }}" class="stack sm">
+          <input name="title" value="{{ t.title }}" required />
+          <textarea name="note" rows="2">{{ t.note or '' }}</textarea>
+          <button type="submit">Save</button>
+        </form>
+      </details>
+
+      <form method="post" action="/delete/{{ t.id }}">
+        <button class="danger" title="delete">🗑</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No tasks yet — add your first one above.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

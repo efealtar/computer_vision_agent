@@ -1,0 +1,52 @@
+Database & ORM Layer:
+    SQLAlchemy(Full-featured ORM) - Industry standard; works with any SQL DB.
+    Tortoise ORM(Async ORM) - Great for async-first projects.
+    Alembic(Migrations) - Required with SQLAlchemy/SQLModel for schema migrations.
+
+Schema & Validation
+    Pydantic v2
+
+Auth & Security
+    JWT authentication(PyJWT) - Most common for Bearer tokens.
+    OAuth2(Authlib)
+
+Asynchronous Tasks & Background Jobs
+    Built-in (Background tasks) - Lightweight, simple use cases.
+    Celery (Distributed tasks) - For heavy background jobs, widely used.
+    Message queues(Redis, RabbitMQ, Kafka) - Used for scalable pipelines.
+
+Dependency Injection & Configuration
+    Settings management (Pydantic Settings)
+    python-dotenv (Env loader)
+
+Caching & Performance
+    Redis client(aioredis, redis-py) - Essential for caching or sessions.
+
+Testing & Quality
+    Unit testing(pytest)
+
+Serialization, Parsing & Validation Enhancements
+    Serialization(orjson, ujson) - Much faster JSON serialization.
+
+CORS, Middleware, and HTTP Tools
+    CORS middleware(fastapi.middleware.cors) - Built-in; used in most APIs.
+    Logging / Observability(structlog) - For production-grade monitoring.
+
+Documentation & API Tools
+    Redocly
+
+Advanced / Modern Stack Add-ons
+    GraphQL (Strawberry / Ariadne / Graphene) - GraphQL integration with FastAPI
+    WebSockets (Built-in (Starlette)) - Real-time communication
+    gRPC (grpcio / grpclib) - For service-to-service communication
+    Async jobs scheduling(APScheduler) - Cron-style task runner
+    File uploads / S3 (boto3) - For AWS file storage
+    Email sending (fastapi-mail) - Common for password resets, etc.
+
+# python3 -m venv venv
+# source venv/bin/activate
+# pip freeze > requirements.txt
+# pip install -r requirements.txt
+# uvicorn main:api --reload
+
+python3 -m venv venv && source venv/bin/activate && pip install -r requrements.txt && uvicorn main:api --reload
